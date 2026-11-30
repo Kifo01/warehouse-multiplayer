@@ -1,11 +1,23 @@
 {
-  "build": "scene-test-9",
+  "build": "dead-signal-10",
+  "node_tests": 22,
   "parts": {
-    "page-001.part": "769c50fcec08a4858c446ac8581c2ade2cc4a570e44a583abc3e490468decaee",
-    "page-002.part": "313ca090fe67b0b8ae9e172038ea8cedb65daf644f59d02d498fec3da69ca3ab",
-    "page-003.part": "4bb2cc131e5b63efc13bfb4aec4b5ee3b428d351467599dceb60d2855f681c41",
-    "page-004.part": "5eae9a1c4f15490d085bac0460686ffb5be341b0faed1e7ec5a7e4cb7bbd0d76"
+    "page-001.part": "d3faa471feade3b8e348c50511206202ee894578a246f0cacc9689406787109f"
   },
-  "node_tests": 18,
+  "assets": {
+    "assets/cafe-guest-0.png": "79589f136e806622c53470851cea10a969bfa4b3ff0f80d56ba4925b443b62d1",
+    "assets/cafe-guest-1.png": "fd8502f91e813fe4d1fc86b23db14e53ff91fd76d0d473cd19d509fd7b7bc343",
+    "assets/cafe-guest-2.jpg": "fbb8e6897c36223b667211e43e6aeb4cab78d023c1c5fd6fe9ffb8a4f765659c",
+    "assets/cafe-guest-3.jpg": "f99b9cd86220c8562c39f6d82b67c1fe8f829e8414d41d6c9d52cf75b6edde98",
+    "assets/cafe-guest-4.jpg": "8c83bc69c0dec8bc69d05980dc28d4c5e918b9580444e69404a301f557225ee5",
+    "assets/cafe-guest-5.jpg": "65420a09dc06030d8a443be78f655bd0e33aca3ae2db29e90db5f66364edf1b7",
+    "assets/csBuildData.glb": "d1b726360f4aeddbdd1783e25af2816c33c3a2a65b1e9e245863f13ff91ab2c0",
+    "assets/csEnemyData.glb": "4d2a0242acb989f0fbe1026b148b048d8ce033e29078eee51d067d6c5e092772",
+    "assets/csMapData.glb": "f7da94e750c5a78e043a320b79ec84b7a31a7018fa66c4ab8c67ce759c845e24",
+    "assets/csRifleData.glb": "b0c27ded46f7ee81b4a9b042ba2b71dfd6dfb51f7fb09f9426ecb55389415f0c",
+    "assets/csTerminalData.glb": "e1c08dcbc93f91c1efbbe469bfccfe108332a2d640e17946e9da40199bb95f54",
+    "assets/csVanData.glb": "1d76ab54664f2762964e80972229297078a1a3756e3d202e6b7cc020af08afab",
+    "assets/jinxData.glb": "faf19e19d476fc3c70398a92760926ddf4fa9e79c64b9abf59a9cb5a665a71d8"
+  },
   "browser_playtest": "not available in authoring workspace"
 }
