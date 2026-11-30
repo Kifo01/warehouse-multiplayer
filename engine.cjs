@@ -1,6 +1,6 @@
 const crypto=require('node:crypto');
 const {makeSceneWorld,stepMovement,MOVE_EYE}=require('./movement.cjs');
-const rooms=new Map(),sessions=new Map();const VERSION='scene-test-4';
+const rooms=new Map(),sessions=new Map();const VERSION='scene-test-5';
 function validateLayout(data){if(!data||data.version!==VERSION)throw Error('Game version mismatch. Hard-refresh the site and create a new room.');if(!Array.isArray(data.segments)||data.segments.length<10||data.segments.length>120000||!Array.isArray(data.floors)||data.floors.length<2||data.floors.length>80000)throw Error('Map geometry is missing or too large. Wait for scene loading.');
 const finite=v=>Number.isFinite(v)&&Math.abs(v)<=180;for(let s of data.segments)if(!s||s.a?.length!==2||s.b?.length!==2||![...s.a,...s.b,s.minY,s.maxY].every(finite)||s.minY>s.maxY)throw Error('Invalid collision geometry.');for(let f of data.floors)if(f.length!==9||!f.every(finite))throw Error('Invalid floor geometry.');if(data.bounds?.length!==4||!data.bounds.every(finite)||data.bounds[1]<=data.bounds[0]||data.bounds[3]<=data.bounds[2])throw Error('Invalid map boundary.');if(data.terminal?.length!==3||!data.terminal.every(finite))throw Error('Terminal not ready.');return data;}
 function place(p,x,z,foot){p.x=x;p.z=z;p.y=foot+MOVE_EYE;p.vy=0;p.hp=100;p.ammo=30;p.reserve=180;p.reload=0;p.cooldown=0;p.commands=[];p.moveCredit=0;p.seq=p.received;p.input={};p.respawn=0;}
