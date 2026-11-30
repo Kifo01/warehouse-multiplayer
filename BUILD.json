@@ -1,11 +1,11 @@
 {
-  "build": "scene-test-3",
+  "build": "scene-test-4",
   "parts": {
     "page-001.part": "b5185c6bb9412b7cec4739968fdf83d42e18b4ca8685c2c89802489113090fd9",
     "page-002.part": "7b2273f390692204cb5bf5e65191de0de98ab141e48c506799d0fb8c791ce3a1",
     "page-003.part": "c26b5ebf3ebb42debdfc29cec30c7f859f0520056b5036df5f2c0d08e845cdc6",
-    "page-004.part": "cee64163b15e996bbb392384bb0b7e74ec1a592245f2ee9c1c8758bec3a7934e"
+    "page-004.part": "a9b49a4e75674e79dee5ae9f0d30f24ff4de6c6358cd340eddb331055ad72a22"
   },
-  "node_tests": 8,
+  "node_tests": 10,
   "browser_playtest": "not available in authoring workspace"
 }
