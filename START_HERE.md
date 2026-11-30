@@ -1,98 +1,75 @@
-# Deploy your reviewer + warehouse multiplayer
+# Scene Test 3: Warehouse → Construction → Terminal
 
-This folder is the complete project. Your reviewer, cafe, Goldthread, WST SA4, mouse sensitivity and iron-sight rifle settings are retained. No database, API key, credit card for a paid plan, or local server is required by this project. Choose Render's Free instance explicitly; Render may have its own account verification requirements.
+This update is a scene test, with no enemy bots, van, extraction timer, storyline or Command dialogue. The reviewer, WST/MAD question banks, WST SA4, cafe guests including Goldthread, rifle iron sights and mouse sensitivity remain in the page.
 
-## 1. Extract
+## Update your existing GitHub + Render project
 
-Extract Warehouse_Multiplayer_Render.zip. Open the extracted warehouse-multiplayer folder.
+1. Extract the ZIP. Open the warehouse-multiplayer folder inside it.
+2. In GitHub Desktop, select your existing deployed repository, then Repository > Show in Explorer.
+3. Replace the project files with the contents of the extracted folder. In particular replace engine.cjs, movement.cjs, server.cjs, package.json and test.cjs, and add scene-layout.cjs if it is not already there.
+4. In your clone's public folder, remove the OLD page-*.part files, then copy in ALL FOUR new files: page-001.part, page-002.part, page-003.part, page-004.part. Keep their names unchanged. Do not try to edit or open them as separate HTML pages. Do not upload the ZIP itself.
+5. In GitHub Desktop, commit all changes together, then Push origin. A suitable commit message is “Add construction scene and terminal test”.
+6. Wait for Render to finish deploying the new commit. Build Command stays npm install; Start Command stays npm start. No environment variables or database are needed.
+7. In the Render logs, look for “Warehouse scene-test-3 listening on ...”. You can also open your Render URL followed by /health; it should show build: scene-test-3.
+8. Everyone must reload the WEBSITE, not an old downloaded HTML. Press Ctrl+Shift+R. Create a new room; old rooms end when Render deploys.
 
-You should see package.json, server.cjs, engine.cjs, movement.cjs, test.cjs, render.yaml, START_HERE.md, and a public folder with page-001.part, page-002.part and page-003.part. The part files are intentional: the server streams them together into the complete game page. Do not rename, edit, open as HTML, or combine them manually.
+All four part files are under GitHub's browser per-file upload limit. The server streams them together. Do not mix parts from old and new versions. If deploying from scratch, put package.json at the repository root, connect the repository as a Node Web Service on Render, select the Free instance, set npm install / npm start and leave Root Directory blank.
 
-## 2. Create a GitHub repository
+## Start and join
 
-1. Sign in at https://github.com.
-2. Click + at the top right, then New repository.
-3. Name it warehouse-multiplayer. Private is fine.
-4. Create the repository.
-5. Use the “uploading an existing file” link, or Add file > Upload files.
-6. Drag the CONTENTS of the extracted warehouse-multiplayer folder into the upload area, including the public folder. Do not upload the ZIP and do not nest the entire project inside another folder.
-7. Commit changes.
-8. Confirm package.json and server.cjs are visible on the repository's first page. Open public and check that all three .part files are present.
+- Open CS2. Wait for “Assets ready”. Renderer and texture decoders need internet access to cdn.jsdelivr.net.
+- Enter your name.
+- Test solo creates a private one-player room and launches the same scene. It requires the deployed Node service, but does not require another player.
+- Create room opens a waiting lobby. Share the website URL and room code.
+- Friends enter their names and the code, then Join room. The lobby lists the players, with the host marked.
+- The host clicks Start Game. A single player is allowed. Up to four players are supported.
+- Everyone enters the scene/permits mouse capture. Browsers may require each participant to click Enter scene after the host starts, because pointer lock requires a user gesture.
+- Players spawn side by side inside the warehouse.
 
-Each part is under GitHub's 25 MiB browser-upload limit. If your browser won't preserve folder structure, upload the six root files first, create public/page-001.part via the normal folder upload flow or use GitHub Desktop to copy the entire extracted folder structure and publish it. Do not paste binary part contents into GitHub's text editor.
+## Scene route
 
-## 3. Deploy on Render
+Exit through the warehouse loading bays. Follow the yard toward the construction building to the right. The building is the supplied concrete-frame GLB at real-world scale. A constructed steel switchback stair tower and bridges provide access to its detected finished slab levels. Level signs mark the landings.
 
-1. Sign in at https://dashboard.render.com.
-2. Click New + > Web Service. Choose Web Service, not Static Site.
-3. Connect GitHub if requested. Authorize Render to access this repository.
-4. Select warehouse-multiplayer and click Connect.
-5. Set:
-   - Name: warehouse-friends (or another available name)
-   - Language/Runtime: Node
-   - Branch: main (or the branch you uploaded)
-   - Root Directory: leave BLANK, if package.json is at the repository root
-   - Build Command: npm install
-   - Start Command: npm start
-   - Instance Type: Free
-6. Choose the closest available region to the players; use Singapore if available for your selected plan and most players are in the Philippines. Everyone must use this same service.
-7. No database, secret, or environment variable is needed. The code uses Render's PORT automatically and listens on 0.0.0.0.
-8. Click Deploy Web Service.
-9. Wait for Live. The log should show “Warehouse multiplayer listening on ...”.
-10. Open the HTTPS onrender.com URL shown on the service page.
+The terminal is the supplied data-terminal GLB, placed on an upper construction floor, normally Level 3 when at least three finished slabs are detected. The HUD reports the actual selected level. Floors are detected from horizontal slab geometry after the compressed GLB loads; the generated stairs match those slab heights.
 
-render.yaml is included for optional Blueprint deployment; the manual steps above do not require importing it.
+The high formwork, rebar, roof edges and unfinished construction details are not all intended as walkable destinations. The accessible routes are the finished slabs and added stairs/bridges. Mind the open edges. There is no fall-damage system; falling outside supported ground below the map triggers respawn.
 
-## 4. Play with friends
+## Terminal test
 
-1. Everyone opens the SAME Render website link in a regular browser tab. Do not open an old downloaded HTML file.
-2. Open the CS2 tab. Let the warehouse and models finish loading. Internet is needed for Three.js and the KTX2 texture decoder.
-3. Enter your name and click Create room. Wait for a six-character room code.
-4. Send your friends BOTH the Render website URL and that code.
-5. Friends open CS2, enter their names, enter the code, then click Join room. Only the first person clicks Create room.
-6. Everyone clicks Enter multiplayer/Enter simulation and allows mouse capture.
-7. WASD moves. Left mouse shoots. Right mouse uses iron-sight zoom. R reloads. Shift sprints. Esc pauses your input, not the shared match. Space jumps when mouse capture is active. Either Shift key sprints. Jump position and airborne hit targets are synchronized.
-8. Up to four players can join. It is free-for-all; every other player is an opponent. There are no enemy bots inside multiplayer rooms.
-9. Death automatically respawns after about four seconds. The scoreboard above the game shows player names, kills and deaths.
-10. Leave room returns you to single-player. Restart does not reset an ongoing multiplayer room.
+Move close on the SAME floor. The prompt “Press E to hack the terminal” appears. Press E once. The server starts a shared, non-interrupting 60-second progress bar on the right. You can walk away after starting it. When finished it says “Hack Complete”. Nothing else starts. A new room resets the terminal; pressing E again does not restart a completed hack.
 
-The first person who creates a room supplies collision data generated from the embedded warehouse. Let model loading finish before creating the room. All players must use this same deployed version.
+## Movement and feedback
 
-## 5. What to expect
+WASD moves, either Shift key sprints, Space jumps, right mouse aims with iron sights, left mouse fires, R reloads, E interacts, Esc pauses local input. The browser still needs a normal game tab for mouse capture. The existing fallback uses drag-to-look and Space-to-fire if pointer lock is blocked, so mouse capture is recommended for jump testing.
 
-This is a small friends-only prototype, not CS2-quality networking. Server updates arrive over a persistent SSE stream; inputs use short HTTP requests at up to 20 updates/sec. This avoids extra packages and supports Render web services. Expect more input delay on distant connections; local movement is predicted immediately and reconciled with acknowledged server inputs. Other players are interpolated. There is no shot lag compensation or rollback yet.
+Both client and server run the same fixed 60 Hz movement, height/step support, ceiling checks and floor collision. Local movement is predicted immediately; unacknowledged inputs are replayed after server snapshots. This reduces input delay but cannot eliminate network latency or hardware frame drops.
 
-The server owns positions, ammo, firing cooldown, damage, kills, deaths and respawns. It validates movement against the room collision layout. Hit targets use simple standing head/body volumes rather than exact animated limb geometry. The room creator's collision layout is trusted, so this is not competitive anti-cheat.
+Remote player firing keeps the existing upright Aim/Walk pose rather than playing the backward-leaning Fire pose. Muzzle/shot feedback remains separate from body stance.
 
-The server doesn't need a GPU: each player's browser renders the assets. Performance and actual internet latency still need a multi-browser test after deployment. Local tests cover room limits, invalid tokens, movement collision, obstruction of shots, damage/scoring, reload, respawn and real HTTP/SSE delivery.
+Damage adds red/bloody screen edges. Death shows “Respawning in 3” with a countdown. After three seconds the server searches for a safe, supported location close to a living teammate on their level. If there is no living teammate or no safe nearby location, it uses the warehouse spawn. There is no bot combat in this build. Friendly fire is intentionally still enabled so friends can test hits, death and team-relative respawns. A solo tester can explore and hack without combat.
 
-Rooms and scores live in memory. Refreshing requires joining again; disconnected players are removed after roughly 30 seconds. A fifth player can join after a disconnected slot clears. If the server restarts, room codes and scores reset. There are no accounts or persistent stats.
+The bottom-right ammo counter is larger. At 10 bullets or fewer, a small “Reload · R” prompt appears near the rifle. It hides during reload or death. There are still no player hands.
 
-Render Free sleeps after 15 idle minutes and may take about a minute to wake. It has usage/bandwidth limits and can restart. Each player initially downloads about 48 MB of game content, so avoid repeatedly refreshing. Do not assume unlimited free bandwidth.
+## Verification and limits
 
-## Troubleshooting
+Automated tests cover lobby/host-only start/solo start, synchronized jump and sprint, client/server prediction agreement, walking all generated stair/bridge routes through four storeys, ceiling collision, floor-blocked shots, terminal distance/floor validation, the complete hack timer, damage, reload, three-second respawn near an upper-floor teammate and real HTTP/SSE serving of the complete split page.
 
-- Cannot find package.json: files were nested in an extra folder. Move them to the repo root, or set Root Directory to that exact folder.
-- Blank/missing page: confirm public contains all three page-*.part files, unchanged.
-- Room not found: use the SAME Render URL; room may have ended/restarted. Create a new room.
-- Room full after a refresh: wait 30 seconds or create a new room.
-- Model/decoder loading failure: allow access to cdn.jsdelivr.net; inspect the message under the game and retry. Browser extensions or network filtering can block the decoder.
-- Initial website loading is slow: wait for Render's cold start. Do not repeatedly redeploy.
-- You cannot see your friend: check that both players joined the same room, then click Enter multiplayer on each browser.
-- Movement feels delayed: pick a closer Render region and use a stable connection. This version is an initial implementation, not low-latency competitive netcode.
+A separate JavaScript UI harness checks lobby visibility, host controls, death countdown, low-ammo prompt, hacking display, upper-floor prompt gating and upright firing animation selection. Uploaded GLBs are embedded unchanged, and their compression requirements and metadata have been checked.
 
-## Updating later
+A real browser visual/multiplayer playtest was NOT possible from the authoring workspace. Please test the live scene after deployment, especially slab detection, stair/building joins, terminal placement and full client/server movement on the actual models. If reporting an issue, include a screenshot, the level, and the scene build from /health. Runtime geometry metadata is available in window.sceneTestInfo for debugging.
 
-Replace changed project files in GitHub and commit. Render normally redeploys the connected branch. A deploy ends current in-memory rooms, so update between matches.
+Networking remains a small friends-only HTTP-input/SSE-state prototype, not competitive shooter netcode. The room creator supplies generated collision geometry, so this is not cheat-proof. Rooms, scores and terminal state are held in memory and reset on server restart. Render Free can sleep, restart and impose usage/bandwidth limits. Each initial page load is about 52 MiB, so avoid unnecessary reloads during normal play.
 
-## Sources
+## Files
 
-Render Node deployment: https://render.com/docs/deploy-node-express-app
-Render web services/port binding: https://render.com/docs/web-services
-Render free limits: https://render.com/docs/free
-GitHub browser-upload limits: https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
-Warehouse model: https://tevy.dev/models/warehouse (CC0; doors opened for gameplay)
+- server.cjs: serves the HTML parts and session endpoints, lobby start, terminal interaction and SSE snapshots.
+- engine.cjs: rooms, shared hack state, movement validation, damage and team-relative respawn.
+- movement.cjs: shared floor-height, ceiling, ray-blocking and fixed-step physics.
+- scene-layout.cjs: deterministic stair/bridge specifications, also used by the tests.
+- public/page-001.part through page-004.part: the combined reviewer/game page split for GitHub uploads.
+- test.cjs: run npm test locally with Node 22 or later.
+- render.yaml: optional Render Blueprint; manual settings above work too.
 
-## Updating from the first multiplayer ZIP
+## Asset provenance
 
-Replace engine.cjs and all three public/page-*.part files, and add movement.cjs to the repository root. The simplest method is to copy ALL the contents of this updated project into your existing local clone and accept replacement of matching files. In GitHub Desktop: Commit to main, then Push origin. Wait for Render to finish deploying. Have every player hard-refresh the website (Ctrl+Shift+R) and create a NEW room. Do not mix old client files with the new server. The update restarts current rooms.
+Warehouse, concrete-frame-build and data-terminal supplied in the conversation, from tevy (CC0). Loading doors are opened for access; a procedural stair tower, bridges and terminal platform are added. Original character and rifle assets were supplied by the user. No new enemy or vehicle assets are introduced.
