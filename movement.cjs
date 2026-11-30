@@ -1,5 +1,5 @@
 // Identical spatial queries and fixed-step movement run in the browser and server.
-const MOVE_EYE=1.68,MOVE_STEP=.34;
+const MOVE_EYE=1.68,MOVE_STEP=.42;
 function makeSceneWorld(layout){const bounds=layout.bounds||[-19.35,19.35,-11.9,18.2],segments=layout.segments||[],floors=layout.floors||[];const cells=new Map(),floorCells=new Map();
 function insert(map,minX,maxX,minZ,maxZ,index){for(let x=Math.floor(minX/2);x<=Math.floor(maxX/2);x++)for(let z=Math.floor(minZ/2);z<=Math.floor(maxZ/2);z++){const k=x+','+z;if(!map.has(k))map.set(k,[]);map.get(k).push(index)}}
 segments.forEach((s,i)=>insert(cells,Math.min(s.a[0],s.b[0])-.4,Math.max(s.a[0],s.b[0])+.4,Math.min(s.a[1],s.b[1])-.4,Math.max(s.a[1],s.b[1])+.4,i));
@@ -12,10 +12,10 @@ function ray(origin,dir,max=100){let best=max;for(const s of segments){const ax=
 // Floor triangles also block shots between storeys.
 if(Math.abs(dir[1])>1e-9)for(const t of floors){const flat=Math.max(t[1],t[4],t[7])-Math.min(t[1],t[4],t[7])<.02;if(!flat)continue;const d=(t[1]-origin[1])/dir[1];if(d>.02&&d<best&&height(t,origin[0]+dir[0]*d,origin[2]+dir[2]*d)!==null)best=d;}return best}
 return{bounds,segments,floors,floor,ceiling,blocked,ray};}
-function stepMovement(p,a,world){const dt=1/60,w=typeof world==='function'?{blocked:(x,z)=>world(x,z),floor:()=>0,ceiling:()=>null}:world;p.y=Number.isFinite(p.y)?p.y:MOVE_EYE;p.vy=Number.isFinite(p.vy)?p.vy:0;let foot=p.y-MOVE_EYE,support=w.floor(p.x,p.z,foot+.07),grounded=support!==null&&Math.abs(foot-support)<.085&&p.vy<=0;
+function stepMovement(p,a,world){p.blockedAxes=0;const dt=1/60,w=typeof world==='function'?{blocked:(x,z)=>world(x,z),floor:()=>0,ceiling:()=>null}:world;p.y=Number.isFinite(p.y)?p.y:MOVE_EYE;p.vy=Number.isFinite(p.vy)?p.vy:0;let foot=p.y-MOVE_EYE,support=w.floor(p.x,p.z,foot+.07),grounded=support!==null&&Math.abs(foot-support)<.085&&p.vy<=0;
 if(Number.isInteger(a.jump)&&a.jump>(p.jumpAck||0)){p.jumpAck=a.jump;if(grounded){p.vy=4.2;grounded=false}}
 const f=Number(a.f)||0,r=Number(a.r)||0,len=Math.max(1,Math.hypot(f,r)),speed=(a.aim?1.8:a.sprint?4.5:3)*dt,dx=(-Math.sin(a.yaw||0)*f+Math.cos(a.yaw||0)*r)/len*speed,dz=(-Math.cos(a.yaw||0)*f-Math.sin(a.yaw||0)*r)/len*speed,steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.06));
-for(let i=0;i<steps;i++){for(const[tx,tz]of[[p.x+dx/steps,p.z],[null,null]]){const x=tx===null?p.x:tx,z=tz===null?p.z+dz/steps:tz;if(w.blocked(x,z,foot))continue;const floor=w.floor(x,z,foot+MOVE_STEP);if(grounded&&floor!==null&&floor>=foot-.35){foot=floor;p.y=foot+MOVE_EYE;}p.x=x;p.z=z;}}
+for(let i=0;i<steps;i++){for(const[tx,tz]of[[p.x+dx/steps,p.z],[null,null]]){const x=tx===null?p.x:tx,z=tz===null?p.z+dz/steps:tz;const floor=w.floor(x,z,foot+MOVE_STEP);if(w.blocked(x,z,foot)){const rise=floor===null?Infinity:floor-foot,cap=grounded&&rise>0&&rise<=MOVE_STEP?w.ceiling(x,z,foot+MOVE_EYE):null;if(!grounded||rise<=0||rise>MOVE_STEP||w.blocked(x,z,floor)||(cap!==null&&cap<floor+MOVE_EYE+.05)){if(Math.hypot(x-p.x,z-p.z)>1e-8)p.blockedAxes++;continue;}}if(grounded&&floor!==null&&floor>=foot-.35){foot=floor;p.y=foot+MOVE_EYE;}p.x=x;p.z=z;}}
 const oldFoot=foot;p.vy-=12*dt;let next=foot+p.vy*dt;support=w.floor(p.x,p.z,Math.max(oldFoot+.025,next));if(p.vy<=0&&support!==null&&next<=support+.0001){next=support;p.vy=0}const cap=p.vy>0?w.ceiling(p.x,p.z,oldFoot+MOVE_EYE+.08):null;if(cap!==null&&next+MOVE_EYE+.1>cap&&p.vy>0){next=Math.max(oldFoot,cap-MOVE_EYE-.1);p.vy=0;}p.y=next+MOVE_EYE;
 }
 module.exports={makeSceneWorld,stepMovement,MOVE_EYE};
