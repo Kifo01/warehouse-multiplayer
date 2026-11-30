@@ -1,6 +1,14 @@
-# Scene Test 5: open bridge entrances, smooth stair collision, diagnostics
+# Scene Test 6: movement clock and display fixes
 
-Replace all project files and ALL FOUR public/page-*.part files together, commit, push, wait for Render, then verify /health shows scene-test-5. Hard-refresh and create a new room.
+A delayed-input simulation reproduced vertical reconciliation errors: the server advanced unsequenced gravity while the input queue was empty, then advanced gravity again for delayed input steps. Active movement now advances only on sequenced commands. Paused or stale players still receive idle gravity. The same 140ms round-trip walking/jumping scenario now has no positional corrections in the automated test. This is a reproduction of one code defect, not proof that every deployed snap is fixed.
+
+The legacy solo jump impulse no longer runs during multiplayer. The camera interpolates between fixed movement steps, so 60Hz movement displays more evenly on higher-refresh rendering. The diagnostic panel now retains the largest correction over the last 10 seconds. Re-test flat ground, jumps, the doorway and stairs after deployment. Capture the panel during symptoms. Press N to show/hide it.
+
+Replace the server files and all four public parts together; commit and push. Check /health for scene-test-6, hard-refresh, and create a new room. Exact imported geometry and subjective motion still require browser playtesting.
+
+# Scene Test 6: open bridge entrances, smooth stair collision, diagnostics
+
+Replace all project files and ALL FOUR public/page-*.part files together, commit, push, wait for Render, then verify /health shows scene-test-6. Hard-refresh and create a new room.
 
 The bridge entrance fence panels are cut at the access corridor on each finished floor, including their collision geometry. Visible stairs retain individual treads, but movement uses continuous inclined surfaces. Ammo returns to plain white text; it turns red at 10 or fewer bullets. The separate Reload indicator is retained.
 
@@ -12,11 +20,11 @@ Small corrections blend visually; large corrections and respawns apply immediate
 
 # Doorway / connection recovery update
 
-Scene Test 5 fixes the movement command backlog and removes the forced slow-connection pause. Delayed movement batches can catch up using a bounded server time budget. If a long delay occurs, prediction briefly waits and recovers automatically. Walking is now 3 m/s, sprinting 4.5 m/s, with a slightly lower jump. Detailed floor queries allocate less memory and grounded movement skips unnecessary ceiling checks.
+Scene Test 6 fixes the movement command backlog and removes the forced slow-connection pause. Delayed movement batches can catch up using a bounded server time budget. If a long delay occurs, prediction briefly waits and recovers automatically. Walking is now 3 m/s, sprinting 4.5 m/s, with a slightly lower jump. Detailed floor queries allocate less memory and grounded movement skips unnecessary ceiling checks.
 
-All server and public part files must be replaced together. After pushing the commit and waiting for a successful Render deployment, check /health for scene-test-5, hard-refresh, then create a new room. Actual doorway crossing still needs a browser playtest on the deployed map; the authoring environment cannot run the 3D browser.
+All server and public part files must be replaced together. After pushing the commit and waiting for a successful Render deployment, check /health for scene-test-6, hard-refresh, then create a new room. Actual doorway crossing still needs a browser playtest on the deployed map; the authoring environment cannot run the 3D browser.
 
-# Scene Test 5: Warehouse → Construction → Terminal
+# Scene Test 6: Warehouse → Construction → Terminal
 
 This update is a scene test, with no enemy bots, van, extraction timer, storyline or Command dialogue. The reviewer, WST/MAD question banks, WST SA4, cafe guests including Goldthread, rifle iron sights and mouse sensitivity remain in the page.
 
@@ -28,7 +36,7 @@ This update is a scene test, with no enemy bots, van, extraction timer, storylin
 4. In your clone's public folder, remove the OLD page-*.part files, then copy in ALL FOUR new files: page-001.part, page-002.part, page-003.part, page-004.part. Keep their names unchanged. Do not try to edit or open them as separate HTML pages. Do not upload the ZIP itself.
 5. In GitHub Desktop, commit all changes together, then Push origin. A suitable commit message is “Add construction scene and terminal test”.
 6. Wait for Render to finish deploying the new commit. Build Command stays npm install; Start Command stays npm start. No environment variables or database are needed.
-7. In the Render logs, look for “Warehouse scene-test-5 listening on ...”. You can also open your Render URL followed by /health; it should show build: scene-test-5.
+7. In the Render logs, look for “Warehouse scene-test-6 listening on ...”. You can also open your Render URL followed by /health; it should show build: scene-test-6.
 8. Everyone must reload the WEBSITE, not an old downloaded HTML. Press Ctrl+Shift+R. Create a new room; old rooms end when Render deploys.
 
 All four part files are under GitHub's browser per-file upload limit. The server streams them together. Do not mix parts from old and new versions. If deploying from scratch, put package.json at the repository root, connect the repository as a Node Web Service on Render, select the Free instance, set npm install / npm start and leave Root Directory blank.
