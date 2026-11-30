@@ -6,7 +6,7 @@ This folder is the complete project. Your reviewer, cafe, Goldthread, WST SA4, m
 
 Extract Warehouse_Multiplayer_Render.zip. Open the extracted warehouse-multiplayer folder.
 
-You should see package.json, server.cjs, engine.cjs, test.cjs, render.yaml, START_HERE.md, and a public folder with page-001.part, page-002.part and page-003.part. The part files are intentional: the server streams them together into the complete game page. Do not rename, edit, open as HTML, or combine them manually.
+You should see package.json, server.cjs, engine.cjs, movement.cjs, test.cjs, render.yaml, START_HERE.md, and a public folder with page-001.part, page-002.part and page-003.part. The part files are intentional: the server streams them together into the complete game page. Do not rename, edit, open as HTML, or combine them manually.
 
 ## 2. Create a GitHub repository
 
@@ -51,7 +51,7 @@ render.yaml is included for optional Blueprint deployment; the manual steps abov
 4. Send your friends BOTH the Render website URL and that code.
 5. Friends open CS2, enter their names, enter the code, then click Join room. Only the first person clicks Create room.
 6. Everyone clicks Enter multiplayer/Enter simulation and allows mouse capture.
-7. WASD moves. Left mouse shoots. Right mouse uses iron-sight zoom. R reloads. Shift sprints. Esc pauses your input, not the shared match. Multiplayer is grounded movement; jumping is not synchronized in this version.
+7. WASD moves. Left mouse shoots. Right mouse uses iron-sight zoom. R reloads. Shift sprints. Esc pauses your input, not the shared match. Space jumps when mouse capture is active. Either Shift key sprints. Jump position and airborne hit targets are synchronized.
 8. Up to four players can join. It is free-for-all; every other player is an opponent. There are no enemy bots inside multiplayer rooms.
 9. Death automatically respawns after about four seconds. The scoreboard above the game shows player names, kills and deaths.
 10. Leave room returns you to single-player. Restart does not reset an ongoing multiplayer room.
@@ -60,7 +60,7 @@ The first person who creates a room supplies collision data generated from the e
 
 ## 5. What to expect
 
-This is a small friends-only prototype, not CS2-quality networking. Server updates arrive over a persistent SSE stream; inputs use short HTTP requests at up to 20 updates/sec. This avoids extra packages and supports Render web services. Expect more input delay on distant connections; there is interpolation, but no client prediction, lag compensation or rollback yet.
+This is a small friends-only prototype, not CS2-quality networking. Server updates arrive over a persistent SSE stream; inputs use short HTTP requests at up to 20 updates/sec. This avoids extra packages and supports Render web services. Expect more input delay on distant connections; local movement is predicted immediately and reconciled with acknowledged server inputs. Other players are interpolated. There is no shot lag compensation or rollback yet.
 
 The server owns positions, ammo, firing cooldown, damage, kills, deaths and respawns. It validates movement against the room collision layout. Hit targets use simple standing head/body volumes rather than exact animated limb geometry. The room creator's collision layout is trusted, so this is not competitive anti-cheat.
 
@@ -92,3 +92,7 @@ Render web services/port binding: https://render.com/docs/web-services
 Render free limits: https://render.com/docs/free
 GitHub browser-upload limits: https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
 Warehouse model: https://tevy.dev/models/warehouse (CC0; doors opened for gameplay)
+
+## Updating from the first multiplayer ZIP
+
+Replace engine.cjs and all three public/page-*.part files, and add movement.cjs to the repository root. The simplest method is to copy ALL the contents of this updated project into your existing local clone and accept replacement of matching files. In GitHub Desktop: Commit to main, then Push origin. Wait for Render to finish deploying. Have every player hard-refresh the website (Ctrl+Shift+R) and create a NEW room. Do not mix old client files with the new server. The update restarts current rooms.
